@@ -14,6 +14,18 @@ namespace Calloatti.Replatform
     public static BlockObject CurrentValidatingObject;
   }
 
+  public static class ReplatformRules
+  {
+    // Metal platforms are one-way: they can replace platforms, but nothing can replace them.
+    // Otherwise placing a 1x1 platform on one cell deletes the whole 3x3/5x5 and leaves
+    // everything on its other cells hanging.
+    public static bool IsOneWay(BlockObject obj)
+    {
+      string templateName = obj.GetComponent<TemplateSpec>()?.TemplateName;
+      return templateName != null && templateName.StartsWith("MetalPlatform");
+    }
+  }
+
   [HarmonyPatch(typeof(BlockObject), nameof(BlockObject.IsValid))]
   public static class BlockObject_IsValid_Patch
   {
@@ -80,7 +92,7 @@ namespace Calloatti.Replatform
 
           string objTemplate = obj.GetComponent<TemplateSpec>()?.TemplateName;
 
-          if (obj.GetComponent<ReplatformableSpec>() == null || !obj.IsFinished || objTemplate == placingTemplate)
+          if (obj.GetComponent<ReplatformableSpec>() == null || !obj.IsFinished || objTemplate == placingTemplate || ReplatformRules.IsOneWay(obj))
           {
             validOverlap = false;
             break;
@@ -126,7 +138,7 @@ namespace Calloatti.Replatform
           foreach (var obj in intersecting)
           {
             string objTemplate = obj.GetComponent<TemplateSpec>()?.TemplateName;
-            if (obj != __instance && obj.GetComponent<ReplatformableSpec>() != null && obj.IsFinished && objTemplate != placingTemplate)
+            if (obj != __instance && obj.GetComponent<ReplatformableSpec>() != null && obj.IsFinished && objTemplate != placingTemplate && !ReplatformRules.IsOneWay(obj))
             {
               toSwap.Add(obj);
             }
