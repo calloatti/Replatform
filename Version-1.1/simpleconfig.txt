@@ -90,6 +90,42 @@ ControlType = "Toggle"
 RequiresRestart = false
 RequiresReload = true
 
+Key = "MetalPlatform3x3.Folktails"
+Type = "bool"
+DefaultValue = false
+Label = "Building.MetalPlatform3x3.DisplayName"
+Tooltip = "Calloatti.Config.Replatform.Enable"
+ControlType = "Toggle"
+RequiresRestart = false
+RequiresReload = true
+
+Key = "MetalPlatform3x3.IronTeeth"
+Type = "bool"
+DefaultValue = false
+Label = "Building.MetalPlatform3x3.DisplayName"
+Tooltip = "Calloatti.Config.Replatform.Enable"
+ControlType = "Toggle"
+RequiresRestart = false
+RequiresReload = true
+
+Key = "MetalPlatform5x5.Folktails"
+Type = "bool"
+DefaultValue = false
+Label = "Building.MetalPlatform5x5.DisplayName"
+Tooltip = "Calloatti.Config.Replatform.Enable"
+ControlType = "Toggle"
+RequiresRestart = false
+RequiresReload = true
+
+Key = "MetalPlatform5x5.IronTeeth"
+Type = "bool"
+DefaultValue = false
+Label = "Building.MetalPlatform5x5.DisplayName"
+Tooltip = "Calloatti.Config.Replatform.Enable"
+ControlType = "Toggle"
+RequiresRestart = false
+RequiresReload = true
+
 Key = "Overhang2x1.Folktails"
 Type = "bool"
 DefaultValue = false
